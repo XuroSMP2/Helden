@@ -1,0 +1,32 @@
+name: MinecraftHelden
+version: 1.0.0
+main: de.felias.helden.Main
+api-version: '1.21'
+author: felias
+description: Helden 1, 2 und 3 in einem Plugin
+
+commands:
+  helden:
+    description: Helden-Befehle
+    usage: /helden <start|stop|resume|info|list|...>
+  rucksack:
+    description: Rucksack vergeben
+    usage: /rucksack geben <Spieler>
+    permission: helden.admin
+  panel:
+    description: Admin-Panel öffnen
+    usage: /panel
+    permission: helden.admin
+
+permissions:
+  helden.admin:
+    description: Alle Admin-Befehle
+    default: op
+    children:
+      helden.play: true
+  helden.play:
+    description: Normale Spielerbefehle
+    default: true
+  helden.playtime.bypass:
+    description: Kein tägliches Zeitlimit
+    default: false

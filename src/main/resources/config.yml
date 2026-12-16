@@ -1,0 +1,111 @@
+# MinecraftHelden
+# mode: HELDEN1 (Classic), HELDEN2 (Link Heart) oder HELDEN3 (Headhunt)
+mode: HELDEN1
+
+start_hearts: 3
+max_hearts: 10
+combat_log_time: 30
+daily_playtime_minutes: 60
+# Zeitzone für den Reset um 00:00 Uhr
+timezone: Europe/Berlin
+
+pvp_heart_loss: true
+pve_heart_loss: false
+# true = ein Tod während des Kampf-Timers zählt immer als PvP (verhindert "Selbstmord zur Flucht")
+combat_death_counts_as_pvp: false
+
+death_cache_enabled: true
+soul_stealer_enabled: true
+soul_stealer_cooldown: 60
+crown_enabled: true
+
+helden2:
+  # true = stirbt ein Link-Partner, verlieren beide 1 Herz, auch bei PvE-Toden
+  linked_death_always_costs_heart: true
+  # true = auch ein Partner, der offline ist, verliert das Herz
+  offline_partner_loses_heart: false
+
+headhunt:
+  max_hearts: 4
+  # 0 = kein Timer, sonst neues Ziel nach x Minuten
+  timer_minutes: 0
+
+broken_amulet:
+  # true = Herzverlust sobald man es bekommt, false = erst beim Rechtsklick
+  trigger_on_receive: true
+  # Drop-Chance beim Töten dieser Mobs (0.0 - 1.0)
+  drop_chances:
+    WARDEN: 0.5
+    WITHER: 0.5
+    ELDER_GUARDIAN: 0.25
+    ENDER_DRAGON: 0.5
+
+# Platzhalter stehen in {geschweiften Klammern}. Farbcodes mit §.
+messages:
+  prefix: "§c[Helden] §f"
+  no_permission: "§cDafür hast du keine Berechtigung."
+  player_only: "§cDieser Befehl geht nur im Spiel."
+  player_not_found: "§cSpieler {player} wurde nicht gefunden."
+  invalid_number: "§cBitte gib eine Zahl von 0 bis {max} an."
+  help: "§7/helden <info|list|headhunt|time>"
+  help_admin: "§7Admin: start, stop, resume, sethearts, revive, link, unlink, setheadhunt, mode, playtime, givecrown, give, reload, /panel"
+  usage: "§cBenutzung: {usage}"
+  start_confirm: "§eEs läuft bereits ein Projekt. §c/helden start confirm §elöscht alle Herzen, Links, Ziele und Spielzeiten."
+  started: "§aDas Helden-Projekt ({mode}) wurde gestartet! Jeder hat {hearts} Herzen."
+  stopped: "§eDas Helden-Projekt wurde pausiert."
+  resumed: "§aDas Helden-Projekt geht weiter!"
+  not_started: "§cDas Projekt wurde noch nicht gestartet. Nutze /helden start."
+  already_running: "§cDas Projekt läuft bereits."
+  info_header: "§6Deine Helden-Info"
+  info_hearts: "§7Herzen: §c{hearts} ❤"
+  info_mode: "§7Modus: §f{mode} §7({state})"
+  info_target: "§7Headhunt-Ziel: §e{target}"
+  info_link: "§7Link-Partner: §d{partner}"
+  state_running: "§aläuft"
+  state_paused: "§epausiert"
+  state_idle: "§7nicht gestartet"
+  list_header: "§6Spielerliste:"
+  list_entry: "§7- §f{player}: §c{hearts} ❤ {status}"
+  list_alive: "§alebendig"
+  list_eliminated: "§4ausgeschieden"
+  eliminated: "§c{player} ist aus Helden ausgeschieden!"
+  heart_lost: "§cDu hast {amount} Herz(en) verloren! Noch {hearts}."
+  heart_gained: "§aDu hast ein Herz gewonnen! Jetzt {hearts}."
+  hearts_set: "§a{player} hat jetzt {hearts} Herzen."
+  revived: "§a{player} wurde wiederbelebt."
+  combat_log: "§c{player} hat sich im Kampf ausgeloggt und ein Herz verloren!"
+  combat_actionbar: "§cKampf: {seconds}s"
+  combat_bossbar: "§cIm Kampf - {seconds}s"
+  linked: "§a{player1} und {player2} sind jetzt verlinkt."
+  unlinked: "§eDer Link von {player} wurde aufgelöst."
+  no_link: "§c{player} hat keinen Link-Partner."
+  link_self: "§cBitte nimm zwei verschiedene Spieler."
+  link_actionbar: "§d❤ Link: {partner}"
+  link_tab: "§7 ⇄ §d{partner}"
+  target_show: "§eDein Ziel: {target}"
+  target_none: "§7Du hast gerade kein Ziel."
+  target_wrong_mode: "§cHeadhunt gibt es nur in Modus HELDEN3."
+  target_set: "§a{hunter} jagt jetzt {target}."
+  headhunt_kill: "§e{player} hat sein Headhunt-Ziel {target} erledigt und ein Herz gewonnen!"
+  headhunt_kill_max: "§e{player} hat sein Headhunt-Ziel {target} erledigt!"
+  mode_changed: "§aModus gewechselt zu {mode}."
+  mode_invalid: "§cBitte 1, 2 oder 3 angeben."
+  playtime_on: "§aDas tägliche Zeitlimit ist jetzt aktiv."
+  playtime_off: "§eDas tägliche Zeitlimit ist jetzt aus."
+  time_left: "§7Restliche Spielzeit heute: §f{time}"
+  time_unlimited: "§7Du hast kein Zeitlimit."
+  time_warning: "§eNoch {time} Spielzeit für heute!"
+  time_up: "Deine Spielzeit für heute ist um!"
+  amulet_used: "§dDas Soul Amulet gibt dir ein Herz."
+  amulet_max: "§cDu hast bereits die maximale Herzanzahl."
+  broken_amulet: "§8Das Broken Soul Amulet raubt dir ein Herz!"
+  life_saver: "§aDein Life Saver hat dein Herz gerettet!"
+  soul_stealer: "§4{player} hat {target} mit dem Soul Stealer eine Seele geraubt!"
+  crown_given: "§e{player} hat die Krone der Helden erhalten."
+  crown_disabled: "§cDie Krone ist in der Config deaktiviert."
+  crown_taken: "§e{player} hat die Krone der Helden erobert!"
+  cache_created: "§7Deine Items liegen in deinem Kopf bei {x}, {y}, {z}."
+  cache_looted: "§aDu hast die Items von {player} eingesammelt."
+  item_given: "§a{player} hat {item} §aerhalten."
+  unknown_item: "§cUnbekanntes Item. Möglich: {items}"
+  reloaded: "§aConfig neu geladen."
