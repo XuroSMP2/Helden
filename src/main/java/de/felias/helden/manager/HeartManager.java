@@ -48,12 +48,12 @@ public final class HeartManager {
                 && plugin.items().is(player.getInventory().getHelmet(), ItemManager.CustomItem.CROWN);
     }
 
-    /** Setzt die maximalen Lebenspunkte passend zu den Herzen (inkl. Kronen-Bonus). */
+    /** Setzt die maximalen Lebenspunkte passend zu den Herzen. */
     public void apply(Player player) {
         if (!plugin.data().isStarted()) {
             return;
         }
-        int hearts = Math.max(1, get(player.getUniqueId())) + (wearsCrown(player) ? 1 : 0);
+        int hearts = Math.max(1, get(player.getUniqueId()));
         AttributeInstance attribute = player.getAttribute(maxHealth);
         if (attribute == null) {
             return;
@@ -82,8 +82,15 @@ public final class HeartManager {
         if (crown) {
             player.setGlowing(true);
             glowing.add(player.getUniqueId());
+            // Das Extra-Herz der Krone erscheint als eigenes (Absorption-)Herz neben den normalen
+            if (!player.isDead() && player.getAbsorptionAmount() < 2.0) {
+                player.setAbsorptionAmount(2.0);
+            }
         } else if (glowing.remove(player.getUniqueId())) {
             player.setGlowing(false);
+            if (player.getAbsorptionAmount() <= 2.0) {
+                player.setAbsorptionAmount(0);
+            }
         }
         apply(player);
     }
