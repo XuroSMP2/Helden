@@ -1,4 +1,4 @@
-# MinecraftHelden
+# MinecraftVillain
 
 Paper-Plugin für Minecraft 1.21+ mit Helden 1 (Classic), Helden 2 (Link Heart) und Helden 3 (Headhunt & Bounty).
 
@@ -12,9 +12,9 @@ cd Helden
 mvn package
 ```
 
-1. `target/MinecraftHelden-1.0.0.jar` in den Ordner `plugins/` des Servers kopieren.
+1. `target/MinecraftVillain-1.0.0.jar` in den Ordner `plugins/` des Servers kopieren.
 2. Server neu starten (kein `/reload`).
-3. Die Dateien liegen danach in `plugins/MinecraftHelden/` (`config.yml`, `data.yml`).
+3. Die Dateien liegen danach in `plugins/MinecraftVillain/` (`config.yml`, `data.yml`).
 
 Das Plugin nutzt Paper-Funktionen. Auf reinem Spigot oder CraftBukkit läuft es nicht.
 
